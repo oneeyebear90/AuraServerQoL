@@ -1,7 +1,7 @@
 # ============================================================================== #
 #                         AuraServerQoL Configuration Notes
 # ============================================================================== #
-# Config file updated for v2.0.1
+# Config file updated for v2.1.0
 # Check for config file updates at https://www.oneeyebear.net/asqol-config
 # Report Bugs at https://github.com/oneeyebear90/AuraServerQoL/issues
 # Join the Aura Discord and Aura Minecraft Server at https://discord.gg/XmVXXzZ42u
@@ -77,7 +77,7 @@ AuraHarvestXP:
 AuraFallDistance:
   enabled: true
   # The distance (in blocks) a player can fall before taking damage (Default vanilla is 3.0)
-  safe-distance: 6.0
+  safe-distance: 3.0
 
 # ------------------------------------------------------------------------------ #
 # Salvage & Uncrafting Settings
@@ -215,7 +215,7 @@ AuraHUD:
     # Fill percentage (0.0 to 1.0, where 1.0 is 100% full)
     value: 1.0
   style:
-    band-text: 'AURA'
+    brand-text: 'AURA'
     currency-symbol: '$'
     separator: '|'
     # The world name used to pull global time for the HUD (ensures Nether/End show Overworld time)
@@ -251,6 +251,8 @@ AuraTimeAndSleep:
   enabled: true
   # Allow multiple players to use a single bed
   share-beds: true
+  # Explode straw beds in the Nether and The End like regular beds
+  straw-beds-explode: false
   # Ignore nearby hostile mobs blocking sleep
   ignore-mob-proximity: true
   # Time cycle multipliers in minutes (Vanilla default is 10.0 min for day, 10.0 min for night)
