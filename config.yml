@@ -1,7 +1,7 @@
 # ============================================================================== #
 #                         AuraServerQoL Configuration Notes
 # ============================================================================== #
-# Config file updated for v2.1.0
+# Config file updated for v2.2.0
 # Check for config file updates at https://www.oneeyebear.net/asqol-config
 # Report Bugs at https://github.com/oneeyebear90/AuraServerQoL/issues
 # Join the Aura Discord and Aura Minecraft Server at https://discord.gg/XmVXXzZ42u
@@ -110,6 +110,28 @@ AuraSortInventory:
 # ============================================================================== #
 AuraMobShield:
   enabled: true
+  # Allow entities that have been tamed by a player
+  ignore-tamed: true
+  # Allow entities that are leashed
+  ignore-leashed: true
+  # Allow ANY entity that has a custom display name
+  ignore-named-entities: false
+  # Optional list of custom display names (plain text, case-insensitive) spared inside shields
+  # Use this instead of "ignore-named-entitites" to specify only mobs with specific names
+  # Examples:
+  # - "Guard Captain"
+  # - "Wandering Merchant"
+  allowed-names: [ ]
+
+  # Optional ADVANCED: PDC (PersistentDataContainer) rules to allow custom or plugin-managed mobs.
+  # Use command "/aurashield inspect" in game to check for this information if needed.
+  # Formats:
+  #   "namespace:key"       -> allows entity if the PDC key exists
+  #   "namespace:key=value" -> allows entity if the PDC key matches the value
+  # Examples:
+  # - "example_plugin:protected_mob"
+  # - "example_plugin:mob_role=companion"
+  pdc-whitelist: [ ]
 
   # Global entity whitelist allowed inside ANY shield zone on the server.
   # Entities listed here will NEVER be eliminated by any mob shield.
