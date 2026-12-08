@@ -91,6 +91,17 @@ Players are awarded with XP when they harvest crops. XP amount is configurable b
 
 Admins can create Mob Shields allowing for safe areas that mobs are not allowed to enter. Fully customizable in size, location, naming, and entity whitelisting. Use the command to disable/enable, add/delete, specific shields. Whitelisting entities can be set globally and each shield can have it's own optional whitelist to allow specific mobs access (in addition to the primary global whitelist)
 
+<details>
+<summary><b>⚙️ Advanced Mob Shields Configuration</b></summary>
+
+Aura Mob Shields now allows for advanced global configuration in the config.yml
+
+This includes ignoring tamed mobs, all named mobs or mobs with specific names, mobs from other plugins using PDC data. 
+
+AuraServerQOL now also includes an inspection command using "/aurashield inspect" while looking at an entity to check if it contains any of these values so that they can be added to the whitelist if you want them to be ignored by Aura Mob Shields globally.
+
+</details>
+
 #### _**Safe Fall Distance**_
 
 Set how many blocks a player can fall before they take fall damage.
@@ -133,7 +144,7 @@ When the sleep threashold is met to skip the night, you can apply rest to every 
 | `/auratoolbreak` | `auraserverqol.auratoolbreak` | Toggle the automatic tool replacement feature. | `true` |
 | `/aurasort` | `auraserverqol.aurasort` | Toggle the item sort button inside containers. | `true` |
 | `/aurabook` | `auraserverqol.book` | Gives the player a reference book covering features and player commands. | `true` |
-| `/aurashield` | `auraserverqol.shield` | Create, delete, list, and toggle mob shield zones at your location using `/aurashield create <name/id> <radius>` (fine-tune in `shields.yml`). | `op` |
+| `/aurashield` | `auraserverqol.shield` | Create, delete, list, whitelist entities, and toggle mob shield zones at your location using `/aurashield create <name/id> <radius>` (fine-tune in `shields.yml`). | `op` |
 | `/auraserverqol <reload\|info\|update>` | `auraserverqol.admin` | Manage plugin reloads, view info, check updates, and receive update notifications. | `op` |
 
 </details>
