@@ -1,7 +1,7 @@
 # ============================================================================== #
 #                         AuraServerQoL Configuration Notes
 # ============================================================================== #
-# Config file updated for v2.2.0
+# Config file updated for v2.4.0
 # Check for config file updates at https://www.oneeyebear.net/asqol-config
 # Report Bugs at https://github.com/oneeyebear90/AuraServerQoL/issues
 # Join the Aura Discord and Aura Minecraft Server at https://discord.gg/XmVXXzZ42u
@@ -16,8 +16,8 @@ AuraDynamicLighting:
 # ------------------------------------------------------------------------------ #
 AuraToolBreakReplacement:
   enabled: true
-  # If true, replacements match exact tool type first (e.g., Iron Pickaxe -> Iron Pickaxe)
-  # If false, searches tier hierarchy (NETHERITE > DIAMOND > IRON > STONE > GOLDEN > WOODEN)
+  # If true, an exact match is tried first (e.g., Iron Pickaxe -> Iron Pickaxe), then the best tier available.
+  # If false, the best tier available is always used (NETHERITE > DIAMOND > IRON > COPPER > STONE > GOLDEN > WOODEN)
   prioritize-same-tool-type: true
 
 # ------------------------------------------------------------------------------ #
@@ -32,7 +32,9 @@ AuraBoatJump:
   allowed-blocks:
     - WATER
     - SEAGRASS
+    - TALL_SEAGRASS
     - KELP
+    - KELP_PLANT
   # Manual Boat Jump Settings (Triggered by Swap Hands keybind 'F' key)
   # Use these settings to tune the jumps to your liking
   manual-jump:
@@ -87,6 +89,9 @@ AuraSalvageItems:
   enabled: true
   # Whether to allow potions, splash potions, lingering potions, and tipped arrows to be salvaged
   allow-potion-salvage: false
+  # Refuse to salvage items that have a custom name (renamed in an anvil or named by a plugin/datapack).
+  # Stops special items from being turned into raw materials.
+  block-custom-named-items: true
   # Items listed here cannot be salvaged in the GUI
   blacklisted-items:
     - NETHERITE_INGOT
@@ -110,6 +115,9 @@ AuraSortInventory:
 # ============================================================================== #
 AuraMobShield:
   enabled: true
+  # Largest radius (in blocks) that /aurashield create will accept. Every shield checks all entities
+  # in its radius once a second, so very large values can cost performance.
+  max-radius: 300.0
   # Allow entities that have been tamed by a player
   ignore-tamed: true
   # Allow entities that are leashed
@@ -117,7 +125,7 @@ AuraMobShield:
   # Allow ANY entity that has a custom display name
   ignore-named-entities: false
   # Optional list of custom display names (plain text, case-insensitive) spared inside shields
-  # Use this instead of "ignore-named-entitites" to specify only mobs with specific names
+  # Use this instead of "ignore-named-entities" to specify only mobs with specific names
   # Examples:
   # - "Guard Captain"
   # - "Wandering Merchant"
@@ -215,6 +223,8 @@ AuraMobShield:
     - SMALL_FIREBALL
     - DRAGON_FIREBALL
     - WITHER_SKULL
+    - LEASH_KNOT
+    #- FALLING_BLOCK
 
   # Visual & Audio Effects when a mob touches a shield boundary
   effects:
@@ -277,7 +287,8 @@ AuraTimeAndSleep:
   straw-beds-explode: false
   # Ignore nearby hostile mobs blocking sleep
   ignore-mob-proximity: true
-  # Time cycle multipliers in minutes (Vanilla default is 10.0 min for day, 10.0 min for night)
+  # How long each phase lasts in real minutes. Day = sunrise to sunset, night = sunset to sunrise.
+  # Vanilla is 10.0 minutes for each. The night broadcast message is sent at 7:00 PM (tick 13000).
   day-cycle-time: 10.0
   night-cycle-time: 10.0
   # Max Active Players before sleep-threshold-multi is used instead.
@@ -287,18 +298,28 @@ AuraTimeAndSleep:
   sleep-threshold-multi: 0.5    # example: 50% required for 3+ players
   # If true, resets phantom insomnia for all online players; if false, only those who slept
   apply-rest-to-all: false
-  # AFK Provider (aura, essentialsx, cmi, purpur, placeholderapi, none)
-  afk-provider: aura
-  afk-timeout-minutes: 5.0
-  # Placeholder string used when afk-provider is set to 'placeholderapi'
-  afk-placeholder: '%essentials_afk%'
-  # Broadcast to chat when players go AFK or return
-  afk-broadcast: true
   # Broadcast messages (supports & color codes). Set to '' or "" to disable entirely.
   messages:
     day-broadcast: '&6[AuraTime] &eThe sun is rising. Good morning!'
     night-broadcast: '&6[AuraTime] &dThe sun is setting. Night has fallen!'
     sleep-broadcast: '&6[AuraSleep] &eThe night passes peacefully. Rise and shine!'
+
+# ------------------------------------------------------------------------------ #
+# AuraAFK Settings
+# ------------------------------------------------------------------------------ #
+# AFK detection used by the HUD {afk} placeholder, the /auraafk command, the
+# %auraserverqol_afk% placeholders, and AuraTimeAndSleep (AFK players don't count toward sleeping)
+AuraAFK:
+  enabled: true
+  # AFK Provider (aura, essentialsx, cmi, purpur, placeholderapi, none)
+  provider: aura
+  # Minutes without activity before the built-in 'aura' provider marks a player AFK
+  timeout-minutes: 5.0
+  # Placeholder string used when provider is set to 'placeholderapi'
+  # (don't point this at one of this plugin's own %auraserverqol_...% placeholders)
+  placeholder: '%essentials_afk%'
+  # Broadcast to chat when players go AFK or return
+  broadcast: true
 
 # ------------------------------------------------------------------------------ #
 # Update Checker Settings
