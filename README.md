@@ -12,8 +12,8 @@ Download Aura Server QoL Plugin from these trusted hosts!
 <details>
 <summary><b>Optional Integrations</b></summary>
 
-  | <center>Vault</center> | <center>PlaceholderAPI</center> |
-| :--- | :--- |
+| <center>Vault</center> | <center>PlaceholderAPI</center> | <center>Floodgate</center> | <center>EssentialsX</center> | <center>CMI</center> | <center>Purpur</center> |
+| :--- | :--- | :--- | :--- | :--- | :--- |
 
 </details>
 
@@ -32,7 +32,7 @@ Download Aura Server QoL Plugin from these trusted hosts!
 
 * **100% Vanilla Client Compatible:** Deliver popular modded-style features to your players without forcing players to install Fabric, Forge, or client mods. Bridging the gap for console players or players that just don't know how to install mods.
 * **Fully Configurable:** Every module can be toggled or tuned inside `config.yml`. Don't want boat jumping or dynamic lighting on your server? Simply switch them to `false`!
-* **Optimized for Paper:** Built asynchronously and thread-safe from the ground up to prevent tick lag, or server performance dips.
+* **Optimized for Paper:** Built main-thread safe from the ground up to prevent tick lag, or server performance dips.
 <p align="center">
   <img src="https://github.com/oneeyebear90/AuraServerQoL/blob/15f7dc4e32261fe699fec11dde8f74d4048e2a08/FeaturesASQoL-ezgif.com-optimize.gif?raw=true" alt="Image showing various features of the plugin" width="600">
 </p>
@@ -89,7 +89,7 @@ Players are awarded with XP when they harvest crops. XP amount is configurable b
 
 #### _**Mob Shields**_
 
-Admins can create Mob Shields allowing for safe areas that mobs are not allowed to enter. Fully customizable in size, location, naming, and entity whitelisting. Use the command to disable/enable, add/delete, specific shields. Whitelisting entities can be set globally and each shield can have it's own optional whitelist to allow specific mobs access (in addition to the primary global whitelist)
+Admins can create Mob Shields allowing for safe areas that mobs are not allowed to enter. Fully customizable in size, location, naming, and entity whitelisting. Use the command to disable/enable, add/delete, specific shields. Whitelisting entities can be set globally and each shield can have its own optional whitelist to allow specific mobs access (in addition to the primary global whitelist)
 
 <details>
 <summary><b>⚙️ Advanced Mob Shields Configuration</b></summary>
@@ -116,7 +116,7 @@ Detect player AFK status and broadcast a server message when a player enters afk
 
 Fully customize the sleep requirements and restrictions on your server. With an AFK provider set, or by using the built-in option, you no longer have to wait for AFK players to go to their beds to skip the night or thunderstorms.
   * Set the percentage of players required to skip the night. The percentage can be adjusted based on the number of players on the server so that a smaller percentage is required when more players are online.
-  * Custom broadcast message after sleep threashold is met to skip night.
+  * Custom broadcast message after sleep threshold is met to skip night.
 
 #### _**Ignore Hostile mobs**_
 
@@ -128,7 +128,7 @@ Allows multiple players to sleep in a single bed.
 
 #### _**Rest Reset Everyone**_
 
-When the sleep threashold is met to skip the night, you can apply rest to every online player even if they did not sleep in a bed. Preventing players from being harassed by Phantoms because they didn't sleep.
+When the sleep threshold is met to skip the night, you can apply rest to every online player even if they did not sleep in a bed. Preventing players from being harassed by Phantoms because they didn't sleep.
 
 ---
 
@@ -146,6 +146,14 @@ When the sleep threashold is met to skip the night, you can apply rest to every 
 | `/aurabook` | `auraserverqol.book` | Gives the player a reference book covering features and player commands. | `true` |
 | `/aurashield` | `auraserverqol.shield` | Create, delete, list, whitelist entities, and toggle mob shield zones at your location using `/aurashield create <name/id> <radius>` (fine-tune in `shields.yml`). | `op` |
 | `/auraserverqol <reload\|info\|update>` | `auraserverqol.admin` | Manage plugin reloads, view info, check updates, and receive update notifications. | `op` |
+
+</details>
+
+<details>
+<summary><b>AuraServerQoL Placeholders</b></summary>
+
+  | <center>%auraserverqol_afk%</center> | <center>%auraserverqol_afk_status%</center> |
+| :--- | :--- |
 
 </details>
 
