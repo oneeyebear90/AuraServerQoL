@@ -2,6 +2,7 @@
 #                            AuraMobShield Zones                                 #
 # ============================================================================== #
 # Add shield zones here manually, or use /aurashield create <id> <radius> in-game.
+# After editing this file by hand, run /auraserverqol reload before using /aurashield commands, otherwise they save over your edits.
 #
 # FILE FORMAT EXAMPLE:
 #
